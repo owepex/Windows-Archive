@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Windows Archive — 33 раздела по настройке Windows</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: #0a0a0f;
+            background-image: radial-gradient(ellipse at 10% 20%, #0a0a1a 0%, #000000 90%),
+                repeating-linear-gradient(0deg, rgba(30, 144, 255, 0.02) 0px, rgba(30, 144, 255, 0.02) 1px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(90deg, rgba(30, 144, 255, 0.02) 0px, rgba(30, 144, 255, 0.02) 1px, transparent 1px, transparent 40px);
+            color: #e0d6d6;
+            font-family: 'Roboto Mono', monospace;
+            line-height: 1.7;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+        }
+        body.light {
+            background: #f0ece8;
+            background-image: radial-gradient(ellipse at 10% 20%, #d0d8e0 0%, #f0ece8 90%),
+                repeating-linear-gradient(0deg, rgba(40, 80, 140, 0.03) 0px, rgba(40, 80, 140, 0.03) 1px, transparent 1px, transparent 40px),
+                repeating-linear-gradient(90deg, rgba(40, 80, 140, 0.03) 0px, rgba(40, 80, 140, 0.03) 1px, transparent 1px, transparent 40px);
+            color: #1a1a1a;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0f; }
+        body.light ::-webkit-scrollbar-track { background: #f0ece8; }
+        ::-webkit-scrollbar-thumb { background: #1e90ff; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #0066cc; }
+
+        .menu-btn {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            width: 52px;
+            height: 52px;
+            background: rgba(10, 10, 15, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(30, 144, 255, 0.3);
+            border-radius: 12px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 30px rgba(30, 144, 255, 0.08);
+        }
+        body.light .menu-btn { background: rgba(240, 236, 232, 0.92); border-color: rgba(40, 80, 140, 0.3); }
+        .menu-btn:hover { border-color: #1e90ff; box-shadow: 0 0 50px rgba(30, 144, 255, 0.15); transform: scale(1.03); }
+        .menu-btn span { display: block; width: 24px; height: 2.5px; background: #1e90ff; border-radius: 2px; transition: all 0.3s ease; }
+        body.light .menu-btn span { background: #004488; }
+        .menu-btn.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .menu-btn.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -340px;
+            width: 320px;
+            height: 100%;
+            background: rgba(8, 8, 12, 0.97);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(30, 144, 255, 0.15);
+            z-index: 1001;
+            transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 80px 24px 40px;
+            overflow-y: auto;
+            box-shadow: 4px 0 60px rgba(0, 0, 0, 0.7);
+        }
+        body.light .side-menu { background: rgba(240, 236, 232, 0.97); border-color: rgba(40, 80, 140, 0.15); }
+        .side-menu.open { left: 0; }
+        .side-menu .menu-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: #1e90ff;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(30, 144, 255, 0.15);
+            text-transform: uppercase;
+        }
+        body.light .side-menu .menu-title { color: #004488; border-color: rgba(40, 80, 140, 0.15); }
+        .side-menu a {
+            display: block;
+            color: #8899aa;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+            margin-bottom: 2px;
+            font-family: 'Roboto Mono', monospace;
+        }
+        body.light .side-menu a { color: #445555; }
+        .side-menu a:hover {
+            background: rgba(30, 144, 255, 0.06);
+            color: #1e90ff;
+            border-left-color: #1e90ff;
+            padding-left: 20px;
+        }
+        body.light .side-menu a:hover { background: rgba(40, 80, 140, 0.06); color: #004488; }
+        .side-menu .close-menu {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #1e90ff;
+            transition: 0.2s;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .side-menu .close-menu:hover { color: #0066cc; transform: rotate(90deg); }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+        .overlay.active { display: block; animation: fadeIn 0.3s ease; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.8rem; animation: fadeInUp 0.8s ease; }
+
+        .hero {
+            text-align: center;
+            padding: 2.8rem 1rem 2rem;
+            border-bottom: 1px solid rgba(30, 144, 255, 0.08);
+            margin-bottom: 2.5rem;
+            background: radial-gradient(ellipse at 50% 100%, rgba(30, 144, 255, 0.04) 0%, transparent 70%);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #1e90ff, transparent);
+            opacity: 0.3;
+        }
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #ffffff, #1e90ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        body.light .hero h1 { background: linear-gradient(135deg, #002244, #004488); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p {
+            margin-top: 1rem;
+            color: #8899aa;
+            font-size: 1.05rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        body.light .hero p { color: #555566; }
+        .hero .badge-v2 {
+            margin-top: 1rem;
+            display: inline-block;
+            background: rgba(30, 144, 255, 0.1);
+            color: #1e90ff;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 6px;
+            padding: 0.3rem 1.2rem;
+            font-size: 0.6rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        body.light .hero .badge-v2 { background: rgba(40, 80, 140, 0.08); color: #004488; border-color: rgba(40, 80, 140, 0.2); }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            margin: 2.6rem 0 1.2rem 0;
+            border-left: 3px solid #1e90ff;
+            padding-left: 1.2rem;
+            scroll-margin-top: 90px;
+            color: #e0d6d6;
+            letter-spacing: 1px;
+        }
+        body.light .section-title { color: #1a1a1a; }
+        .section-title.gold { border-left-color: #ffd700; }
+        .section-title .number { color: #1e90ff; margin-right: 8px; font-size: 0.9rem; }
+        body.light .section-title .number { color: #004488; }
+
+        .card {
+            background: rgba(8, 12, 10, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(30, 144, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            animation: cardAppear 0.6s ease forwards;
+            position: relative;
+        }
+        body.light .card { background: rgba(240, 236, 232, 0.7); border-color: rgba(40, 80, 140, 0.08); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04); }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #1e90ff, transparent);
+            opacity: 0.2;
+        }
+        body.light .card::before { background: linear-gradient(90deg, transparent, #004488, transparent); }
+        .card:hover {
+            border-color: rgba(30, 144, 255, 0.25);
+            background: rgba(12, 18, 14, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 48px rgba(30, 144, 255, 0.06);
+        }
+        body.light .card:hover { border-color: rgba(40, 80, 140, 0.25); background: rgba(248, 244, 240, 0.8); }
+        .card.gold-border { border-left: 3px solid #ffd700; }
+        .card.blue-border { border-left: 3px solid #33aaff; }
+
+        .badge {
+            background: rgba(30, 144, 255, 0.06);
+            color: #1e90ff;
+            font-size: 0.6rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 4px;
+            padding: 0.2rem 1rem;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+            border: 1px solid rgba(30, 144, 255, 0.1);
+            text-transform: uppercase;
+        }
+        body.light .badge { background: rgba(40, 80, 140, 0.06); color: #004488; border-color: rgba(40, 80, 140, 0.1); }
+        .badge.gold { background: rgba(255, 215, 0, 0.08); color: #ffd700; border-color: rgba(255, 215, 0, 0.15); }
+        .badge.red { background: rgba(255, 68, 85, 0.08); color: #ff4455; border-color: rgba(255, 68, 85, 0.15); }
+        .badge.blue { background: rgba(30, 144, 255, 0.08); color: #1e90ff; border-color: rgba(30, 144, 255, 0.15); }
+
+        .code-block {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.8rem;
+            border: 1px solid rgba(30, 144, 255, 0.06);
+            margin: 0.8rem 0;
+            overflow-x: auto;
+            color: #c0b0b0;
+        }
+        body.light .code-block { background: rgba(0, 0, 0, 0.04); color: #443333; border-color: rgba(40, 80, 140, 0.06); }
+        .code-block .blue { color: #1e90ff; }
+        body.light .code-block .blue { color: #004488; }
+        .code-block .green { color: #6fcf97; }
+        .code-block .red { color: #ff4455; }
+
+        .list-styled { padding-left: 1.4rem; margin: 0.6rem 0; }
+        .list-styled li { margin: 0.4rem 0; color: #c0b0b0; }
+        body.light .list-styled li { color: #443333; }
+        .list-styled li strong { color: #1e90ff; }
+        body.light .list-styled li strong { color: #004488; }
+
+        .two-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 0.5rem 0; }
+        .two-columns .card { margin-bottom: 0; }
+
+        .tools-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+        .tools-table th, .tools-table td {
+            border: 1px solid rgba(30, 144, 255, 0.06);
+            padding: 0.6rem 0.8rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        body.light .tools-table th, body.light .tools-table td { border-color: rgba(40, 80, 140, 0.08); }
+        .tools-table th {
+            background: rgba(30, 144, 255, 0.04);
+            color: #1e90ff;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        body.light .tools-table th { background: rgba(40, 80, 140, 0.04); color: #004488; }
+        .tools-table code { background: rgba(0, 0, 0, 0.3); padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.8rem; color: #c0b0b0; }
+        body.light .tools-table code { background: rgba(0, 0, 0, 0.04); color: #443333; }
+        .tools-table a { color: #1e90ff; text-decoration: none; }
+        body.light .tools-table a { color: #004488; }
+        .tools-table a:hover { text-decoration: underline; }
+
+        .warning-red {
+            border-left: 3px solid #ff4455;
+            background: rgba(255, 68, 85, 0.04);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+            color: #d0a0a0;
+        }
+        body.light .warning-red { color: #883333; background: rgba(255, 68, 85, 0.04); }
+        .warning-gold {
+            border-left: 3px solid #ffd700;
+            background: rgba(255, 215, 0, 0.04);
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+            color: #d0b080;
+        }
+        body.light .warning-gold { color: #886633; background: rgba(180, 150, 50, 0.04); }
+
+        .checklist { background: rgba(30, 144, 255, 0.02); border-radius: 12px; padding: 1.5rem; margin: 2rem 0; border: 1px solid rgba(30, 144, 255, 0.06); }
+        body.light .checklist { background: rgba(40, 80, 140, 0.02); border-color: rgba(40, 80, 140, 0.06); }
+
+        .to-top-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            background: rgba(30, 144, 255, 0.15);
+            color: #1e90ff;
+            border: 1px solid rgba(30, 144, 255, 0.2);
+            border-radius: 12px;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: none;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(30, 144, 255, 0.06);
+            font-family: 'Orbitron', sans-serif;
+        }
+        body.light .to-top-btn { background: rgba(40, 80, 140, 0.1); color: #004488; border-color: rgba(40, 80, 140, 0.15); }
+        .to-top-btn:hover { background: rgba(30, 144, 255, 0.25); border-color: #1e90ff; transform: scale(1.05); }
+        body.light .to-top-btn:hover { background: rgba(40, 80, 140, 0.15); }
+
+        .theme-toggle-wrap { text-align: center; margin: 0.5rem 0 2rem; }
+        .theme-toggle-wrap button {
+            background: rgba(30, 144, 255, 0.06);
+            color: #1e90ff;
+            border: 1px solid rgba(30, 144, 255, 0.1);
+            border-radius: 40px;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+            font-family: 'Roboto Mono', monospace;
+        }
+        body.light .theme-toggle-wrap button { background: rgba(40, 80, 140, 0.06); color: #004488; border-color: rgba(40, 80, 140, 0.1); }
+        .theme-toggle-wrap button:hover { background: rgba(30, 144, 255, 0.12); }
+        body.light .theme-toggle-wrap button:hover { background: rgba(40, 80, 140, 0.12); }
+
+        .footer {
+            margin-top: 3rem;
+            text-align: center;
+            padding: 2rem 0;
+            color: #445566;
+            font-size: 0.75rem;
+            border-top: 1px solid rgba(30, 144, 255, 0.04);
+            font-family: 'Roboto Mono', monospace;
+        }
+        body.light .footer { color: #667788; border-color: rgba(40, 80, 140, 0.04); }
+        .footer a { color: #1e90ff; text-decoration: none; transition: 0.2s; }
+        body.light .footer a { color: #004488; }
+        .footer a:hover { color: #0066cc; text-decoration: underline; }
+        .footer .developer { margin-top: 0.5rem; color: #334455; font-size: 0.7rem; font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+        body.light .footer .developer { color: #667766; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes cardAppear { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 1.4rem; padding-left: 0.8rem; }
+            .container { padding: 1.2rem; }
+            .side-menu { width: 280px; left: -300px; padding: 70px 18px 30px; }
+            .side-menu a { font-size: 0.8rem; padding: 9px 14px; }
+            .menu-btn { width: 46px; height: 46px; top: 16px; left: 16px; }
+            .menu-btn span { width: 20px; height: 2px; }
+            .tools-table { font-size: 0.7rem; }
+            .tools-table th, .tools-table td { padding: 0.3rem 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== МЕНЮ ===== -->
+    <button class="menu-btn" id="menuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- ===== САЙД-МЕНЮ ===== -->
+    <nav class="side-menu" id="sideMenu">
+        <button class="close-menu" id="closeMenu">✕</button>
+        <div class="menu-title">◈ WINDOWS ARCHIVE</div>
+        <a href="#why">Почему Windows — угроза</a>
+        <a href="#install">Установка Windows</a>
+        <a href="#shutup">O&O ShutUp10++</a>
+        <a href="#wpd">WPD</a>
+        <a href="#firewall">SimpleWall</a>
+        <a href="#services">Отключение служб</a>
+        <a href="#ads">Реклама и рекомендации</a>
+        <a href="#edge">Настройка Edge</a>
+        <a href="#browsers">Браузеры</a>
+        <a href="#vpn">VPN настройка</a>
+        <a href="#tor">Tor Browser</a>
+        <a href="#veracrypt">VeraCrypt</a>
+        <a href="#antivirus">Антивирусы</a>
+        <a href="#bloat">Удаление мусора</a>
+        <a href="#security">Локальная политика</a>
+        <a href="#updates">Обновления</a>
+        <a href="#dns">DNS настройка</a>
+        <a href="#leaks">Проверка утечек</a>
+        <a href="#mistakes">Ошибки новичков</a>
+        <a href="#checklist">Чек-лист</a>
+        <a href="#recovery">Восстановление системы</a>
+        <a href="#bitlocker">BitLocker</a>
+        <a href="#gpedit">Групповая политика</a>
+        <a href="#regedit">Реестр Windows</a>
+        <a href="#powershell">PowerShell</a>
+        <a href="#taskmanager">Диспетчер задач</a>
+        <a href="#startup">Автозагрузка</a>
+        <a href="#privacy">Приватность приложений</a>
+        <a href="#camera">Камера и микрофон</a>
+        <a href="#location">Геолокация</a>
+        <a href="#activity">История активности</a>
+        <a href="#notifications">Уведомления</a>
+        <a href="#store">Microsoft Store</a>
+        <a href="#onedrive">OneDrive</a>
+        <a href="#remote">Удалённый доступ</a>
+        <a href="#diagnostics">Диагностика</a>
+        <a href="#feedback">Отзывы</a>
+    </nav>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container">
+
+        <header class="hero">
+            <h1>◈ WINDOWS ARCHIVE</h1>
+            <p>33 раздела по настройке Windows для анонимности</p>
+            <span class="badge-v2">✦ v3.0 ✦</span>
+        </header>
+
+        <div class="theme-toggle-wrap">
+            <button id="themeToggle">🌙 Тёмная тема</button>
+        </div>
+
+        <div class="card">
+            <div class="badge blue">◈ ВСТУПЛЕНИЕ</div>
+            <p><strong>Windows Archive v3.0</strong> — полный гайд по настройке Windows. 33 раздела помогут вам отключить телеметрию, настроить файрвол, удалить рекламу, защитить данные и настроить систему для максимальной приватности.</p>
+        </div>
+
+        <!-- ===== 1. ПОЧЕМУ WINDOWS — УГРОЗА ===== -->
+        <div id="why" class="section-title"><span class="number">01</span> Почему Windows — угроза приватности</div>
+        <div class="card red-border">
+            <div class="badge red">⚠️ ПРОБЛЕМА</div>
+            <p><strong>Windows</strong> — самая популярная ОС, но она же и самая шпионская. Microsoft собирает:</p>
+            <ul class="list-styled">
+                <li><strong>Телеметрия:</strong> какие программы вы запускаете, как долго, какие сайты посещаете</li>
+                <li><strong>Клавиатурный ввод:</strong> часть нажатий отправляется в облако (если не отключить)</li>
+                <li><strong>Голосовые данные:</strong> Cortana и микрофон</li>
+                <li><strong>Геолокация:</strong> даже если вы её отключили, Wi-Fi-сканирование передаёт данные</li>
+                <li><strong>История буфера обмена:</strong> синхронизируется между устройствами</li>
+            </ul>
+            <div class="warning-red">🔴 Если вы не настроили Windows — вы сами платите за «бесплатную» ОС своими данными.</div>
+        </div>
+
+        <!-- ===== 2. УСТАНОВКА ===== -->
+        <div id="install" class="section-title"><span class="number">02</span> Установка Windows</div>
+        <div class="card">
+            <div class="badge">🛠️ С ЧИСТОГО ЛИСТА</div>
+            <ul class="list-styled">
+                <li><strong>Скачивайте образ только с официального сайта Microsoft</strong></li>
+                <li><strong>При установке выберите:</strong> «У меня нет ключа продукта»</li>
+                <li><strong>Выберите редакцию:</strong> Windows 10/11 Pro (в ней больше настроек групповой политики)</li>
+                <li><strong>Тип установки:</strong> «Выборочная» (чистая установка)</li>
+                <li><strong>В окне входа в Microsoft:</strong> нажмите «Офлайн-аккаунт» (локальный пользователь)</li>
+                <li><strong>Отключите все ползунки сбора данных</strong> при первом запуске</li>
+            </ul>
+            <div class="code-block">💡 <span class="blue">Совет:</span> Во время установки отключите интернет — тогда Windows не заставит вас входить в Microsoft Account.</div>
+            <div class="warning-gold">💡 Локальный аккаунт — основа приватности в Windows.</div>
+        </div>
+
+        <!-- ===== 3. O&O SHUTUP10 ===== -->
+        <div id="shutup" class="section-title"><span class="number">03</span> O&O ShutUp10++</div>
+        <div class="card">
+            <div class="badge blue">🛡️ ТЕЛЕМЕТРИЯ OFF</div>
+            <p><strong>O&O ShutUp10++</strong> — лучшая программа для отключения телеметрии и сбора данных в Windows.</p>
+            <ul class="list-styled">
+                <li><strong>Скачать:</strong> <span class="blue">oo-software.com</span></li>
+                <li><strong>Запустить:</strong> не требует установки, сразу открывается</li>
+                <li><strong>Настройки:</strong> нажмите «Действия» → «Применить только рекомендованные настройки»</li>
+                <li><strong>Дополнительно:</strong> можно включить и «частично рекомендованные» для максимальной защиты</li>
+            </ul>
+            <div class="code-block">📌 <span class="blue">Что отключает:</span> телеметрию, рекламный ID, Cortana, сбор рукописного ввода, историю буфера обмена, предложения в меню «Пуск».</div>
+            <div class="warning-red">⚠️ После крупных обновлений Windows настройки слетают — запустите программу и примените их заново.</div>
+        </div>
+
+        <!-- ===== 4. WPD ===== -->
+        <div id="wpd" class="section-title"><span class="number">04</span> WPD — блокировка телеметрии</div>
+        <div class="card">
+            <div class="badge">🚫 БЛОК IP</div>
+            <p><strong>WPD (Windows Privacy Dashboard)</strong> — блокирует IP-адреса Microsoft, к которым Windows отправляет телеметрию.</p>
+            <ul class="list-styled">
+                <li><strong>Скачать:</strong> <span class="blue">wpd.app</span></li>
+                <li><strong>Запустить:</strong> с правами администратора</li>
+                <li><strong>Вкладка «Конфиденциальность»:</strong> нажать «Отключить»</li>
+                <li><strong>Вкладка «Блокировщик»:</strong> нажать «Заблокировать» для IP-адресов телеметрии</li>
+            </ul>
+            <div class="code-block">📌 <span class="blue">Что делает:</span> добавляет в файл hosts адреса серверов Microsoft — трафик физически не может уйти на эти серверы.</div>
+            <div class="warning-gold">💡 Используйте WPD вместе с O&O ShutUp10 для двойной защиты.</div>
+        </div>
+
+        <!-- ===== 5. SIMPLEWALL ===== -->
+        <div id="firewall" class="section-title"><span class="number">05</span> SimpleWall — файрвол</div>
+        <div class="card">
+            <div class="badge blue">🔥 ФАЙРВОЛ</div>
+            <p><strong>SimpleWall</strong> — бесплатный файрвол с открытым кодом для Windows. Блокирует выход в интернет для любых программ, кроме разрешённых.</p>
+            <ul class="list-styled">
+                <li><strong>Скачать:</strong> <span class="blue">github.com/henrypp/simplewall</span></li>
+                <li><strong>Установить:</strong> простой установщик</li>
+                <li><strong>Настройка:</strong> разрешите выход только браузеру, VPN и обновлениям</li>
+                <li><strong>Режим:</strong> включите «Белый список» (запрещено всё, кроме явно разрешённого)</li>
+            </ul>
+            <div class="warning-red">⚠️ Сначала разрешите выход вашим программам, иначе интернет не будет работать.</div>
+        </div>
+
+        <!-- ===== 6. ОТКЛЮЧЕНИЕ СЛУЖБ ===== -->
+        <div id="services" class="section-title"><span class="number">06</span> Отключение служб и планировщиков</div>
+        <div class="card">
+            <div class="badge">⚙️ СИСТЕМА</div>
+            <ul class="list-styled">
+                <li><strong>Нажмите:</strong> <code>Win + R</code> → <code>services.msc</code></li>
+                <li><strong>Отключите:</strong> Connected User Experiences and Telemetry (DiagTrack)</li>
+                <li><strong>Отключите:</strong> dmwappushservice (маршрутизация телеметрии)</li>
+                <li><strong>Отключите:</strong> Windows Update (или настройте вручную)</li>
+                <li><strong>Планировщик задач:</strong> <code>Win + R</code> → <code>taskschd.msc</code> → отключите задачи с телеметрией</li>
+            </ul>
+            <div class="warning-gold">💡 Будьте аккуратны — некоторые службы могут повлиять на работу системы.</div>
+        </div>
+
+        <!-- ===== 7. РЕКЛАМА ===== -->
+        <div id="ads" class="section-title"><span class="number">07</span> Отключение рекламы и рекомендаций</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность и безопасность» → «Общие» → выключите все ползунки</li>
+                <li><strong>Параметры конфиденциальности:</strong> отключить «Персонализированную рекламу»</li>
+                <li><strong>Пуск:</strong> отключить «Показывать предложения в хронике» и «Рекомендованные приложения»</li>
+                <li><strong>Блокировка рекламы:</strong> установите uBlock Origin или AdGuard</li>
+            </ul>
+        </div>
+
+        <!-- ===== 8. EDGE ===== -->
+        <div id="edge" class="section-title"><span class="number">08</span> Настройка Edge</div>
+        <div class="card">
+            <div class="badge blue">🌐 БРАУЗЕР</div>
+            <ul class="list-styled">
+                <li><strong>Настройки Edge:</strong> «Конфиденциальность, поиск и службы»</li>
+                <li><strong>Уровень отслеживания:</strong> «Строгий»</li>
+                <li><strong>Отключить:</strong> «Предлагать сайты для ускорения загрузки»</li>
+                <li><strong>Отключить:</strong> «Показывать рекомендации по содержимому»</li>
+                <li><strong>Отключить:</strong> «Отправлять запросы Do Not Track»</li>
+                <li><strong>Установить:</strong> uBlock Origin и Privacy Badger</li>
+            </ul>
+            <div class="warning-red">⚠️ Edge собирает данные даже в режиме инкогнито. Используйте Firefox или LibreWolf.</div>
+        </div>
+
+        <!-- ===== 9. БРАУЗЕРЫ ===== -->
+        <div id="browsers" class="section-title"><span class="number">09</span> Альтернативные браузеры</div>
+        <div class="two-columns">
+            <div class="card"><strong>LibreWolf</strong> — максимальная приватность из коробки</div>
+            <div class="card"><strong>Firefox</strong> + uBlock Origin + арканфокс</div>
+            <div class="card"><strong>Brave</strong> — Shields + режим Tor</div>
+            <div class="card"><strong>Tor Browser</strong> — для анонимности</div>
+        </div>
+
+        <!-- ===== 10. VPN ===== -->
+        <div id="vpn" class="section-title"><span class="number">10</span> VPN настройка</div>
+        <div class="card">
+            <div class="badge blue">🔒 VPN</div>
+            <ul class="list-styled">
+                <li><strong>Mullvad:</strong> лучший выбор для анонимности</li>
+                <li><strong>Установка:</strong> скачать с официального сайта</li>
+                <li><strong>Настройка:</strong> включить Kill Switch (разрыв VPN → интернет отключается)</li>
+                <li><strong>Протокол:</strong> WireGuard (самый быстрый и безопасный)</li>
+                <li><strong>DNS:</strong> использовать Mullvad DNS (не оставлять системный)</li>
+            </ul>
+            <div class="code-block">💡 <span class="blue">Совет:</span> Включайте VPN <strong>ДО</strong> запуска любых программ.</div>
+        </div>
+
+        <!-- ===== 11. TOR ===== -->
+        <div id="tor" class="section-title"><span class="number">11</span> Tor Browser на Windows</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Скачать:</strong> <span class="blue">torproject.org</span></li>
+                <li><strong>Установка:</strong> стандартная, не требует прав администратора</li>
+                <li><strong>Настройка:</strong> уровень безопасности — «Безопасный»</li>
+                <li><strong>Мосты:</strong> obfs4 или Snowflake (если Tor заблокирован)</li>
+            </ul>
+            <div class="warning-red">❌ Не входите в личные аккаунты через Tor, не разворачивайте на весь экран.</div>
+        </div>
+
+        <!-- ===== 12. VERACRYPT ===== -->
+        <div id="veracrypt" class="section-title"><span class="number">12</span> VeraCrypt</div>
+        <div class="card">
+            <div class="badge blue">🔐 ШИФРОВАНИЕ</div>
+            <ul class="list-styled">
+                <li><strong>Скачать:</strong> <span class="blue">veracrypt.fr</span></li>
+                <li><strong>Создать:</strong> зашифрованный контейнер или весь диск</li>
+                <li><strong>Алгоритм:</strong> AES + Serpent (рекомендуется)</li>
+                <li><strong>Пароль:</strong> 20+ символов, не словарный</li>
+                <li><strong>Скрытый том:</strong> для максимальной защиты</li>
+            </ul>
+            <div class="warning-red">⚠️ Потеря пароля = потеря данных. Храните пароль в надёжном месте.</div>
+        </div>
+
+        <!-- ===== 13. АНТИВИРУСЫ ===== -->
+        <div id="antivirus" class="section-title"><span class="number">13</span> Антивирусы и защита</div>
+        <div class="card">
+            <div class="badge">🛡️ БЕЗОПАСНОСТЬ</div>
+            <ul class="list-styled">
+                <li><strong>Встроенный Defender:</strong> включен по умолчанию (не выключайте)</li>
+                <li><strong>Malwarebytes:</strong> дополнительное сканирование раз в месяц</li>
+                <li><strong>Не используйте:</strong> Kaspersky, Avast, AVG, McAfee (собирают данные)</li>
+            </ul>
+            <div class="warning-gold">💡 Самый безопасный антивирус — тот, который не собирает ваши данные.</div>
+        </div>
+
+        <!-- ===== 14. УДАЛЕНИЕ МУСОРА ===== -->
+        <div id="bloat" class="section-title"><span class="number">14</span> Удаление предустановленного мусора</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Программы:</strong> удалите всё, чем не пользуетесь (Candy Crush, Xbox, Skype)</li>
+                <li><strong>Bloatware:</strong> используйте <code>winget</code> или <strong>Bloatbox</strong></li>
+                <li><strong>Проверка:</strong> <code>Win + I</code> → «Приложения» → сортировка по дате</li>
+            </ul>
+            <div class="code-block">📌 <span class="blue">Команда для удаления пакетов:</span><br>winget list | findstr "Candy"<br>winget uninstall "Candy Crush"</div>
+        </div>
+
+        <!-- ===== 15. ЛОКАЛЬНАЯ ПОЛИТИКА ===== -->
+        <div id="security" class="section-title"><span class="number">15</span> Локальная политика безопасности</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Запуск:</strong> <code>Win + R</code> → <code>secpol.msc</code></li>
+                <li><strong>Отключить:</strong> «Сбор данных о загрузке»</li>
+                <li><strong>Отключить:</strong> «Отправка отчётов об ошибках»</li>
+                <li><strong>Включить:</strong> «Требовать Ctrl+Alt+Del для входа» (защита от подмены)</li>
+            </ul>
+        </div>
+
+        <!-- ===== 16. ОБНОВЛЕНИЯ ===== -->
+        <div id="updates" class="section-title"><span class="number">16</span> Управление обновлениями</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Центр обновления Windows»</li>
+                <li><strong>Отключить:</strong> автоматическую перезагрузку</li>
+                <li><strong>Настроить:</strong> уведомлять о загрузке, но не устанавливать</li>
+                <li><strong>Обновления безопасности:</strong> устанавливать вручную раз в месяц</li>
+            </ul>
+            <div class="warning-red">⚠️ Не отключайте обновления полностью — это угроза безопасности.</div>
+        </div>
+
+        <!-- ===== 17. DNS ===== -->
+        <div id="dns" class="section-title"><span class="number">17</span> Настройка DNS</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Почему важно:</strong> DNS-сервер провайдера может логировать ваши запросы</li>
+                <li><strong>Рекомендуемые DNS:</strong> Cloudflare (1.1.1.1), Quad9 (9.9.9.9)</li>
+                <li><strong>Настройка:</strong> «Сетевые подключения» → «Свойства» → «Протокол IPv4» → «Использовать следующие адреса DNS»</li>
+            </ul>
+            <div class="code-block">📌 <span class="blue">Лучшие DNS для приватности:</span><br>Cloudflare: 1.1.1.1 и 1.0.0.1<br>Quad9: 9.9.9.9 и 149.112.112.112</div>
+        </div>
+
+        <!-- ===== 18. ПРОВЕРКА УТЕЧЕК ===== -->
+        <div id="leaks" class="section-title"><span class="number">18</span> Проверка утечек</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Проверка IP:</strong> <span class="blue">ipleak.net</span></li>
+                <li><strong>Проверка DNS:</strong> <span class="blue">dnsleaktest.com</span></li>
+                <li><strong>WebRTC:</strong> <span class="blue">browserleaks.com/webrtc</span></li>
+                <li><strong>Тест Tor:</strong> <span class="blue">check.torproject.org</span></li>
+            </ul>
+            <div class="warning-red">⚠️ Если видите свой реальный IP на любом из этих сайтов — настройки не работают.</div>
+        </div>
+
+        <!-- ===== 19. ОШИБКИ НОВИЧКОВ ===== -->
+        <div id="mistakes" class="section-title"><span class="number">19</span> Ошибки новичков</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li>❌ Вход в Microsoft Account вместо локального</li>
+                <li>❌ Согласие на все ползунки сбора данных при установке</li>
+                <li>❌ Использование Edge и Chrome (оба собирают данные)</li>
+                <li>❌ Отключение Defender без альтернативы</li>
+                <li>❌ Установка бесплатных антивирусов (Avast, AVG)</li>
+                <li>❌ Игнорирование обновлений Windows</li>
+            </ul>
+        </div>
+
+        <!-- ===== 20. ЧЕК-ЛИСТ ===== -->
+        <div id="checklist" class="section-title gold"><span class="number">20</span> Чек-лист по настройке Windows</div>
+        <div class="checklist">
+            <ul class="list-styled">
+                <li>☐ Установить Windows с локальным аккаунтом</li>
+                <li>☐ Отключить все ползунки сбора данных при установке</li>
+                <li>☐ Запустить O&O ShutUp10++ (рекомендованные настройки)</li>
+                <li>☐ Запустить WPD (блокировка IP телеметрии)</li>
+                <li>☐ Настроить SimpleWall (файрвол)</li>
+                <li>☐ Отключить службы телеметрии</li>
+                <li>☐ Отключить рекламу и рекомендации</li>
+                <li>☐ Настроить Edge (или удалить)</li>
+                <li>☐ Установить LibreWolf / Firefox</li>
+                <li>☐ Настроить VPN (Mullvad) с Kill Switch</li>
+                <li>☐ Установить VeraCrypt и зашифровать важные данные</li>
+                <li>☐ Удалить предустановленный мусор</li>
+                <li>☐ Настроить DNS (1.1.1.1)</li>
+                <li>☐ Проверить утечки (IP, DNS, WebRTC)</li>
+                <li>☐ Сделать точку восстановления системы</li>
+            </ul>
+            <div class="code-block">🔒 Выполнив 80% — ваша Windows максимально безопасна.</div>
+        </div>
+
+        <!-- ===== 21. ВОССТАНОВЛЕНИЕ СИСТЕМЫ ===== -->
+        <div id="recovery" class="section-title"><span class="number">21</span> Восстановление системы</div>
+        <div class="card">
+            <div class="badge blue">🔄 БЕЗОПАСНОСТЬ</div>
+            <ul class="list-styled">
+                <li><strong>Точка восстановления:</strong> создайте перед любыми изменениями</li>
+                <li><strong>Как создать:</strong> <code>Win + R</code> → <code>systempropertiesprotection</code> → «Создать»</li>
+                <li><strong>Восстановление:</strong> «Пуск» → «Восстановление» → «Открыть восстановление системы»</li>
+                <li><strong>Загрузочный диск:</strong> создайте загрузочную флешку Windows на случай критического сбоя</li>
+            </ul>
+            <div class="warning-gold">💡 Точка восстановления — страховка от необратимых изменений.</div>
+        </div>
+
+        <!-- ===== 22. BITLOCKER ===== -->
+        <div id="bitlocker" class="section-title"><span class="number">22</span> BitLocker</div>
+        <div class="card">
+            <div class="badge blue">🔒 ШИФРОВАНИЕ ДИСКА</div>
+            <ul class="list-styled">
+                <li><strong>BitLocker</strong> — встроенное шифрование диска в Windows Pro</li>
+                <li><strong>Включить:</strong> «Панель управления» → «BitLocker» → «Включить BitLocker»</li>
+                <li><strong>Храните ключ восстановления</strong> в надёжном месте (не в облаке)</li>
+                <li><strong>Без BitLocker:</strong> используйте VeraCrypt для шифрования</li>
+            </ul>
+            <div class="warning-red">⚠️ Потеря ключа восстановления = потеря данных.</div>
+        </div>
+
+        <!-- ===== 23. ГРУППОВАЯ ПОЛИТИКА ===== -->
+        <div id="gpedit" class="section-title"><span class="number">23</span> Групповая политика (gpedit.msc)</div>
+        <div class="card">
+            <div class="badge">⚙️ ПРОДВИНУТАЯ НАСТРОЙКА</div>
+            <ul class="list-styled">
+                <li><strong>Запуск:</strong> <code>Win + R</code> → <code>gpedit.msc</code> (только Pro)</li>
+                <li><strong>Отключить телеметрию:</strong> «Компьютер» → «Административные шаблоны» → «Компоненты Windows» → «Сбор данных» → «Разрешить телеметрию» → «Отключено»</li>
+                <li><strong>Отключить рекламу:</strong> «Пользователь» → «Административные шаблоны» → «Меню Пуск» → «Удалить рекомендации»</li>
+                <li><strong>Блокировка Microsoft Store:</strong> «Компьютер» → «Административные шаблоны» → «Компоненты Windows» → «Магазин» → «Отключить Магазин»</li>
+            </ul>
+            <div class="warning-gold">💡 Групповая политика — самый мощный инструмент настройки Windows.</div>
+        </div>
+
+        <!-- ===== 24. РЕЕСТР WINDOWS ===== -->
+        <div id="regedit" class="section-title"><span class="number">24</span> Реестр Windows (regedit)</div>
+        <div class="card">
+            <div class="badge">📁 РЕЕСТР</div>
+            <ul class="list-styled">
+                <li><strong>Запуск:</strong> <code>Win + R</code> → <code>regedit</code></li>
+                <li><strong>Отключить телеметрию:</strong> <code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\DataCollection</code> → AllowTelemetry = 0</li>
+                <li><strong>Отключить рекламу:</strong> <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo</code> → Enabled = 0</li>
+                <li><strong>Блокировка обновлений:</strong> <code>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU</code> → NoAutoUpdate = 1</li>
+            </ul>
+            <div class="warning-red">⚠️ Ошибка в реестре может привести к нестабильности системы. Делайте бекап перед изменениями.</div>
+        </div>
+
+        <!-- ===== 25. POWERSHELL ===== -->
+        <div id="powershell" class="section-title"><span class="number">25</span> PowerShell</div>
+        <div class="card">
+            <div class="badge blue">💻 КОМАНДНАЯ СТРОКА</div>
+            <ul class="list-styled">
+                <li><strong>Запуск:</strong> <code>Win + R</code> → <code>powershell</code> (с правами администратора)</li>
+                <li><strong>Удаление пакетов:</strong> <code>Get-AppxPackage *имя* | Remove-AppxPackage</code></li>
+                <li><strong>Отключение телеметрии:</strong> <code>Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection" -Name "AllowTelemetry" -Value 0</code></li>
+                <li><strong>Список установленных приложений:</strong> <code>Get-AppxPackage | Select Name</code></li>
+            </ul>
+            <div class="warning-gold">💡 PowerShell — мощный инструмент для автоматизации настройки Windows.</div>
+        </div>
+
+        <!-- ===== 26. ДИСПЕТЧЕР ЗАДАЧ ===== -->
+        <div id="taskmanager" class="section-title"><span class="number">26</span> Диспетчер задач</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Запуск:</strong> <code>Ctrl + Shift + Esc</code></li>
+                <li><strong>Автозагрузка:</strong> отключайте программы, которые запускаются с Windows</li>
+                <li><strong>Процессы:</strong> завершайте подозрительные процессы (svchost, rundll32)</li>
+                <li><strong>Производительность:</strong> мониторьте нагрузку на CPU, память, диск</li>
+            </ul>
+            <div class="warning-gold">💡 Диспетчер задач — главный инструмент для поиска вирусов и тормозов.</div>
+        </div>
+
+        <!-- ===== 27. АВТОЗАГРУЗКА ===== -->
+        <div id="startup" class="section-title"><span class="number">27</span> Автозагрузка</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Где находится:</strong> <code>Win + R</code> → <code>shell:startup</code> (пользовательская)</li>
+                <li><strong>Системная автозагрузка:</strong> <code>Win + R</code> → <code>shell:common startup</code></li>
+                <li><strong>Диспетчер задач:</strong> вкладка «Автозагрузка» — отключайте ненужное</li>
+                <li><strong>Реестр:</strong> <code>HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run</code></li>
+            </ul>
+            <div class="warning-red">⚠️ Чем меньше программ в автозагрузке, тем быстрее загружается Windows.</div>
+        </div>
+
+        <!-- ===== 28. ПРИВАТНОСТЬ ПРИЛОЖЕНИЙ ===== -->
+        <div id="privacy" class="section-title"><span class="number">28</span> Приватность приложений</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «Приложения»</li>
+                <li><strong>Отключите доступ к:</strong> календарю, контактам, сообщениям, телефонным звонкам</li>
+                <li><strong>Фоновые приложения:</strong> отключите все, кроме критически важных</li>
+                <li><strong>Разрешения:</strong> проверяйте, какие разрешения есть у каждого приложения</li>
+            </ul>
+        </div>
+
+        <!-- ===== 29. КАМЕРА И МИКРОФОН ===== -->
+        <div id="camera" class="section-title"><span class="number">29</span> Камера и микрофон</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «Камера» / «Микрофон»</li>
+                <li><strong>Отключить доступ:</strong> разрешите доступ только тем приложениям, которым доверяете</li>
+                <li><strong>Физическая защита:</strong> заклейте камеру на ноутбуке</li>
+                <li><strong>Микрофон:</strong> отключайте в диспетчере устройств, если не используете</li>
+            </ul>
+            <div class="warning-red">⚠️ Хакеры могут включать камеру и микрофон без вашего ведома.</div>
+        </div>
+
+        <!-- ===== 30. ГЕОЛОКАЦИЯ ===== -->
+        <div id="location" class="section-title"><span class="number">30</span> Геолокация</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «Местоположение»</li>
+                <li><strong>Отключить:</strong> «Разрешить приложениям доступ к вашему местоположению»</li>
+                <li><strong>Wi-Fi-сканирование:</strong> отключите в дополнительных настройках</li>
+                <li><strong>Удалить историю:</strong> очистите историю местоположений</li>
+            </ul>
+        </div>
+
+        <!-- ===== 31. ИСТОРИЯ АКТИВНОСТИ ===== -->
+        <div id="activity" class="section-title"><span class="number">31</span> История активности</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «История активности»</li>
+                <li><strong>Отключить:</strong> «Сохранять мою историю активности на этом устройстве»</li>
+                <li><strong>Отключить:</strong> «Отправлять мою историю активности в Microsoft»</li>
+                <li><strong>Очистить:</strong> кнопка «Очистить»</li>
+            </ul>
+        </div>
+
+        <!-- ===== 32. УВЕДОМЛЕНИЯ ===== -->
+        <div id="notifications" class="section-title"><span class="number">32</span> Уведомления</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Система» → «Уведомления и действия»</li>
+                <li><strong>Отключить:</strong> «Показывать уведомления»</li>
+                <li><strong>Отключить:</strong> «Показывать советы по использованию Windows»</li>
+                <li><strong>Отключить:</strong> «Показывать уведомления от приложений»</li>
+            </ul>
+        </div>
+
+        <!-- ===== 33. MICROSOFT STORE ===== -->
+        <div id="store" class="section-title"><span class="number">33</span> Microsoft Store</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Отключить:</strong> автоматическое обновление приложений</li>
+                <li><strong>Отключить:</strong> предложения от Microsoft Store</li>
+                <li><strong>Удалить:</strong> Microsoft Store через PowerShell (если не используете)</li>
+                <li><strong>Альтернатива:</strong> скачивайте программы с официальных сайтов</li>
+            </ul>
+            <div class="warning-gold">💡 Microsoft Store собирает данные о ваших покупках и предпочтениях.</div>
+        </div>
+
+        <!-- ===== 34. ONEDRIVE ===== -->
+        <div id="onedrive" class="section-title"><span class="number">34</span> OneDrive</div>
+        <div class="card">
+            <div class="badge blue">☁️ ОБЛАКО</div>
+            <ul class="list-styled">
+                <li><strong>Отключить:</strong> удалите OneDrive из автозагрузки</li>
+                <li><strong>Удалить:</strong> <code>Win + R</code> → <code>appwiz.cpl</code> → удалите OneDrive</li>
+                <li><strong>Альтернатива:</strong> используйте Nextcloud или шифрование перед загрузкой в облако</li>
+            </ul>
+            <div class="warning-red">⚠️ OneDrive синхронизирует ваши файлы с серверами Microsoft.</div>
+        </div>
+
+        <!-- ===== 35. УДАЛЁННЫЙ ДОСТУП ===== -->
+        <div id="remote" class="section-title"><span class="number">35</span> Удалённый доступ</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Система» → «Удалённый рабочий стол»</li>
+                <li><strong>Отключить:</strong> «Разрешить удалённые подключения»</li>
+                <li><strong>Отключить:</strong> «Помощь Windows»</li>
+                <li><strong>Файрвол:</strong> заблокируйте порт 3389 в SimpleWall</li>
+            </ul>
+            <div class="warning-red">⚠️ Удалённый доступ — частая цель хакеров.</div>
+        </div>
+
+        <!-- ===== 36. ДИАГНОСТИКА ===== -->
+        <div id="diagnostics" class="section-title"><span class="number">36</span> Диагностика и отзывы</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «Диагностика и отзывы»</li>
+                <li><strong>Уровень диагностики:</strong> «Основная» (минимальный сбор данных)</li>
+                <li><strong>Отключить:</strong> «Отправлять отзывы разработчикам»</li>
+                <li><strong>Удалить диагностические данные:</strong> кнопка «Удалить»</li>
+            </ul>
+            <div class="warning-gold">💡 Уровень «Основная» — минимальный сбор данных, который позволяет Windows работать.</div>
+        </div>
+
+        <!-- ===== 37. ОТЗЫВЫ ===== -->
+        <div id="feedback" class="section-title"><span class="number">37</span> Отзывы</div>
+        <div class="card">
+            <ul class="list-styled">
+                <li><strong>Настройки:</strong> «Конфиденциальность» → «Отзывы и диагностика»</li>
+                <li><strong>Отключить:</strong> «Отправлять отзывы в Microsoft»</li>
+                <li><strong>Отключить:</strong> «Показывать запросы на отзывы»</li>
+            </ul>
+            <div class="warning-red">⚠️ Отзывы могут содержать конфиденциальную информацию.</div>
+        </div>
+
+        <div class="card" style="text-align:center; background: #0a0a0f; border-color: #1e90ff;">
+            <p style="font-style: italic; font-size: 1.1rem; color: #8899aa;">«Windows не создана для приватности. Но вы можете сделать её безопасной.»</p>
+            <p style="margin-top: 0.6rem; color: #445566; font-size: 0.85rem;">— Windows Archive</p>
+        </div>
+
+        <div class="footer">
+            <p>◈ Windows Archive — 37 разделов по настройке Windows</p>
+            <p style="margin-top: 0.3rem; color: #445566;">37 разделов | v3.0</p>
+            <p class="developer">// сделано для сообщества</p>
+        </div>
+
+    </div>
+
+    <button class="to-top-btn" id="toTop">↑</button>
+
+    <script>
+        // ===== МЕНЮ =====
+        const menuBtn = document.getElementById('menuBtn');
+        const sideMenu = document.getElementById('sideMenu');
+        const overlay = document.getElementById('overlay');
+        const closeMenuBtn = document.getElementById('closeMenu');
+
+        function openMenu() {
+            sideMenu.classList.add('open');
+            overlay.classList.add('active');
+            menuBtn.classList.add('active');
+        }
+
+        function closeMenu() {
+            sideMenu.classList.remove('open');
+            overlay.classList.remove('active');
+            menuBtn.classList.remove('active');
+        }
+
+        menuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeMenu();
+        });
+
+        document.querySelectorAll('.side-menu a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+                closeMenu();
+            });
+        });
+
+        // ===== КНОПКА НАВЕРХ =====
+        const toTopBtn = document.getElementById('toTop');
+        window.addEventListener('scroll', function() {
+            toTopBtn.style.display = window.scrollY > 500 ? 'block' : 'none';
+        });
+        toTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== ТЕМА =====
+        const themeToggle = document.getElementById('themeToggle');
+        let darkMode = localStorage.getItem('windows-archive-theme') !== 'light';
+
+        function setTheme(isDark) {
+            darkMode = isDark;
+            document.body.classList.toggle('light', !isDark);
+            themeToggle.textContent = isDark ? '🌙 Тёмная тема' : '☀️ Светлая тема';
+            localStorage.setItem('windows-archive-theme', isDark ? 'dark' : 'light');
+        }
+
+        themeToggle.addEventListener('click', function() {
+            setTheme(!darkMode);
+        });
+
+        if (localStorage.getItem('windows-archive-theme') === 'light') {
+            setTheme(false);
+        }
+
+        // ===== АНИМАЦИЯ КАРТОЧЕК =====
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
+</body>
+</html>
